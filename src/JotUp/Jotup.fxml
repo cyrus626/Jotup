@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="jotupInterface" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/23.0.2" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="JotUp.JotupController">
+    <MenuBar>
+        <Menu mnemonicParsing="false" text="File">
+         <MenuItem mnemonicParsing="false" onAction="#newDocument" text="Fresh page">
+            <accelerator>
+               <KeyCodeCombination alt="UP" code="N" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+            </accelerator>
+         </MenuItem>
+            <MenuItem mnemonicParsing="false" onAction="#saveDocument" text="Save">
+                <accelerator>
+                    <KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+                </accelerator>
+            </MenuItem>
+            <MenuItem mnemonicParsing="false" onAction="#deleteDocument" text="Delete"/>
+            <MenuItem mnemonicParsing="false" onAction="#lockDocument" text="Lock">
+            <accelerator>
+               <KeyCodeCombination alt="UP" code="L" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+            </accelerator></MenuItem>
+         <MenuItem mnemonicParsing="false" onAction="#closeApp" text="Exit"/>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Help">
+            <MenuItem mnemonicParsing="false" onAction="#showHelp" text="About">
+            </MenuItem>
+        </Menu>
+    </MenuBar>
+    <HBox alignment="CENTER_LEFT" spacing="200.0">
+        <VBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
+        </VBox.margin>
+        <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+        </padding>
+        <Label fx:id="dateInput" text="Date">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </Label>
+        <TextField fx:id="documentTitle" promptText="Untitled document">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+    <HBox VBox.vgrow="ALWAYS">
+        <SplitPane dividerPositions="0.5" HBox.hgrow="ALWAYS">
+            <HBox.margin>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </HBox.margin>
+            <ListView fx:id="documentList" editable="true" maxWidth="300.0" minWidth="100.0" prefHeight="200.0" prefWidth="200.0">
+                <padding>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                </padding>
+            </ListView>
+            <TextArea fx:id="documentContent" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="480.0" promptText="Empty document" wrapText="true">
+                <font>
+                    <Font size="14.5" />
+                </font>
+            </TextArea>
+        </SplitPane>
+    </HBox>
+</VBox>
